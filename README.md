@@ -1,10 +1,10 @@
 # Congruent divisors of a square
 
-**Syed Ali Hyder**
+**Syed Ali Hyder** · Mathematical preprint · Six pages · [Release v1.0](https://github.com/zulfctf/congruent-divisors/releases/tag/v1.0)
 
-[Six-page manuscript](congruent-divisors.pdf) · [LaTeX source](congruent-divisors.tex) · [Verification runner](verify.py) · [Checksums](SHA256SUMS)
+[Read the paper](https://github.com/zulfctf/congruent-divisors/blob/v1.0/congruent-divisors.pdf) · [Download PDF](https://github.com/zulfctf/congruent-divisors/releases/download/v1.0/congruent-divisors.pdf) · [Verification package](https://github.com/zulfctf/congruent-divisors/archive/refs/tags/v1.0.zip) · [Cite this work](#citation)
 
-**Revision 2 · AI-assisted mathematical draft for review**
+## What the paper proves
 
 When can two distinct positive divisors of $M^2$ agree modulo $bM-1$ or $bM+1$? For example, $80$ and $6561$ both divide $1620^2$, and their difference is the prime $6481=4\cdot1620+1$.
 
@@ -12,9 +12,15 @@ Theorem 1 classifies these pairs by a recurrence that alternates the sign. Theor
 
 The proofs are unconditional and self-contained with respect to the computations. This result concerns repetitions among congruences. The Erdős–Straus conjecture remains open in this work.
 
+## Citation
+
+Hyder, Syed Ali (2026). *Congruent divisors of a square*. Preprint, v1.0. [GitHub release](https://github.com/zulfctf/congruent-divisors/releases/tag/v1.0).
+
+The manuscript header says **Revision 2**. The PDF in **v1.0** is that revision with the author byline. [CITATION.cff](CITATION.cff) provides a machine-readable citation for the paper and identifies the verification programs separately.
+
 ## Reproduce Section 9
 
-Download or clone this repository and run the commands in its root. Python 3.9+ suffices for the first command. The second also requires Node.js 20+. Both run offline with no third-party packages.
+For the fixed inputs used in the paper, download the [v1.0 source archive](https://github.com/zulfctf/congruent-divisors/archive/refs/tags/v1.0.zip), extract it and open the folder containing [verify.py](verify.py). Python 3.9+ suffices for the first command. The second also requires Node.js 20+. Both run offline with no third-party packages.
 
 ~~~sh
 python verify.py --quick
@@ -50,6 +56,6 @@ mkdir rebuilt
 tectonic --untrusted --keep-logs --outdir rebuilt congruent-divisors.tex
 ~~~
 
-Build timestamps can vary. Compare text and page renderings. The v1.0 PDF has SHA-256 `809afda684d70225760f5243d864a29c334ad4e9a1cd30e8e23295f237726414`. The manifest covers every other file in this release.
+Build timestamps can vary. Compare text and page renderings. The v1.0 PDF has SHA-256 `809afda684d70225760f5243d864a29c334ad4e9a1cd30e8e23295f237726414`. Use [the tagged checksums](https://github.com/zulfctf/congruent-divisors/blob/v1.0/SHA256SUMS) for v1.0. The [current manifest](SHA256SUMS) also covers the citation file and updated documentation on the default branch.
 
-The [anonymous review copy](https://github.com/zulfctf/congruent-divisors/tree/fa819e665308dd7ca4eab098b348f01c9462c888) is preserved. This release adds the author byline and PDF metadata and moves the AI disclosure to page 6. The mathematical text and verification programs are unchanged.
+The [anonymous review copy](https://github.com/zulfctf/congruent-divisors/tree/fa819e665308dd7ca4eab098b348f01c9462c888) is preserved. Release v1.0 adds the author byline and PDF metadata and moves the AI disclosure to page 6. The mathematical text and verification programs are unchanged.

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these verification programs."
+type: software
+title: "Congruent divisors of a square — verification programs"
+authors:
+  - family-names: "Hyder"
+    given-names: "Syed Ali"
+version: "1.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/zulfctf/congruent-divisors"
+url: "https://github.com/zulfctf/congruent-divisors/releases/tag/v1.0"
+keywords:
+  - "number theory"
+  - "divisor congruences"
+  - "Egyptian fractions"
+  - "Erdős–Straus equation"
+preferred-citation:
+  type: unpublished
+  title: "Congruent divisors of a square"
+  authors:
+    - family-names: "Hyder"
+      given-names: "Syed Ali"
+  year: 2026
+  version: "1.0"
+  notes: "Six-page mathematical preprint, revision 2, GitHub release v1.0."
+  url: "https://github.com/zulfctf/congruent-divisors/releases/tag/v1.0"
