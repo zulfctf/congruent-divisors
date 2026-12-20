@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{sea}{HTML}{086565}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Congruent divisors of a square},pdfauthor={}}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{sea} NUMBER THEORY}
+\rhead{\small Revision 2 \quad For review}
+\lfoot{\small AI-assisted research draft}
+\rfoot{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\sectionmark}[1]{}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-1.3ex}{1.5ex}{\color{sea}\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.8ex}{0.7ex}{\color{sea}\bfseries\large}}
+\makeatother
+\begin{document}
+\raggedbottom
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\section*{Congruent divisors of a square}
+
+\textit{Modulo $bM - 1$ and $bM + 1$, with an application to Type II unit fractions}
+
+\subsection*{Abstract}
+
+For integers $b\ge2$ and $M\ge1$, we classify every pair of distinct divisors of $M^2$ that agree modulo $bM-1$ or $bM+1$. A descent that alternates the sign gives an exact residue count. In the three regions used by Bhattacharjee and Bhattacharya [3] for $b=4$, we determine the first cutoff at which a pair occurs. For a prime power $F=bM-1$ the classes are distinct whenever $b^2X^2\le F$. For $F=bM+1$ every pair is present at $X=\sqrt F/b$, even when $F$ is prime. These results describe repetitions among existing congruences. Existence for every input in the Erd\H{o}s--Straus problem remains open here.
+
+\subsection*{1   Statement of the classification}
+
+Fix integers $M\ge1$ and $b\ge2$. Write $F = bM - \varepsilon$ with $\varepsilon$ equal to $1$ or $-1$. We call $D < E$ a pair if $D$ and $E$ divide $M^2$ and $F$ divides $E - D$. When $F=1$, necessarily $M=1$ and there is no pair. Assume $F>1$ below when taking inverses. Each residue contains at most two divisors. Indeed, reduction is injective on the divisors at most $M$, since their positive differences are smaller than $F \ge M$. Complementation $D \mapsto M^2/D$ preserves equality of residues because the divisors are units modulo $F$. This proves injectivity on the other half. Every pair therefore satisfies $D < M < E$.
+
+\textbf{\color{sea}Theorem 1.} Choose positive integers $s,t$ and put $w = st$. Starting at $R = W = 1$, iterate the following two updates, in order, any number $m \ge 0$ of times.
+
+\[
+R' = R + b^2wW,\qquad W' = W + R'.
+\]
+
+At the resulting state let $T = R + b^2wW$. The complete list of pairs is as follows.
+
+\[
+\varepsilon  = +1\qquad M = bwRW,\qquad D = sR^2,\qquad E = sb^2wW^2.
+\]
+
+\[
+\varepsilon  = -1\qquad M = bwWT,\qquad D = sb^2wW^2,\qquad E = sT^2.
+\]
+
+Each pair determines $s,t,m$ uniquely. In either row $s = \gcd (D,E)$ and $E - D = sF$. There is no primality condition on $F$.
+
+\subsection*{Example}
+
+For $b = 4$, $s = t = 1$, the first three states, alternating signs, are $(M,F,D,E) = (4,15,1,16)$, $(68,273,16,289)$ and $(1224,4895,289,5184)$. The difference is the modulus in each of these examples.
+
+\clearpage
+
+\section*{A descent alternating the sign}
+
+\subsection*{2   Proof of Theorem 1}
+
+Given a pair, put $s = \gcd (D,E)$, $u = D/s$, $v = E/s$ and $t = M^2/\operatorname{lcm}(D,E)$. The last quantity is integral because both divisors divide $M^2$. Then $\gcd (u,v) = 1$ and $w = st$ gives $M^2 = wuv$. Since $s$ is prime to $F$, some positive integer $z$ satisfies
+
+\[
+v - u = z(bM - \varepsilon ).
+\]
+
+\textbf{Descent step.} Keep $w,z$ fixed and define two integers
+
+\[
+K = M - bzwu,\qquad a = u - z(bK + \varepsilon ).
+\]
+
+Using $M^2 = wuv$ gives both identities
+
+\[
+K = M(u - \varepsilon z)/v,\qquad K^2 = wua.
+\]
+
+For the first, multiply $K$ by $v$ and use the difference relation. For the second, $K^2/(wu) = v - 2bzM + b^2z^2wu = a$. We claim $0 \le K < M$. The upper bound is immediate. A negative value could only occur for $\varepsilon = 1$ and $u < z$. In that event $v > z(bM - 1)$, whence
+
+\[
+|K| = M(z - u)/v < M/(bM - 1) \le  1,
+\]
+
+contradicting integrality. If $K > 0$, then $a > 0$ and $a < u$ since $bK + \varepsilon \ge 1$. Replace $(u,v,M,\varepsilon )$ by $(a,u,K,-\varepsilon )$. The two defining relations persist. The step uses no assumption about the coprimality of the new entries.
+
+\textbf{Termination.} The positive integer $M$ strictly decreases until $K = 0$. Then $u = \varepsilon z$ implies $\varepsilon = 1$ and $u = z$. At each step $a \equiv u \equiv v$ modulo $z$. Hence $z$ divides both original entries, which were coprime. This proves $z = 1$, so the original gap is precisely $sF$. The last positive state is forced.
+
+\[
+(u,v,M,\varepsilon ) = (1, b^2w, bw, +1).
+\]
+
+\textbf{Recovery.} From a smaller state $(u,v,M,\varepsilon )$ the only possible predecessor has first entry $v$, scale $N = M + bwv$, second entry $N^2/(wv)$ and sign $-\varepsilon$. After an even number of reverse steps the state has the form $(R^2,b^2wW^2,bwRW,+1)$. The next scale is $bwW(R + b^2wW) = bwWT$, and the second entry is $T^2$. One more step gives $bwT(W + T)$ and second entry $b^2w(W + T)^2$. This is precisely the recurrence of Theorem 1.
+
+\clearpage
+
+\section*{Converse and residue counts}
+
+\subsection*{3   Completing the proof}
+
+For every generated state, $R$ and $W$ are coprime because the two updates are additions of integer multiples. Also $R \equiv 1$ modulo $b^2w$. These facts give $\gcd (R^2,b^2wW^2) = 1$ and $\gcd (T^2,b^2wW^2) = 1$. To check the signs and ordering, observe that
+
+\[
+b^2wW^2 - R^2 = b^2wRW - 1.
+\]
+
+This holds at $(1,1)$ and substitution of $(T,W+T)$ preserves it. Expansion gives $T^2 - b^2wW^2 = b^2wWT + 1$. The two rows therefore have the required positive differences. In both rows $M^2 = wuv$ and $s$ divides $w$, so $su$ and $sv$ divide $M^2$. The recovered gcd and lcm give the original $s,t$. Every step lowers the scale until it vanishes. From the last positive state, the number of reverse steps is $2m$ for the first row and $2m+1$ for the second. This fixes the row and iteration, proving uniqueness.
+
+\subsection*{4   Counting exactly}
+
+Write $\nu (b,M,\varepsilon )$ for the number of distinct residues of the positive divisors of $M^2$ modulo $bM - \varepsilon$, and $\tau$ for the positive divisor count. For each $w,m$ let $P(w,m,\varepsilon )$ be the value of $M$ in the selected row of Theorem 1. Since no class has more than two entries, one class is lost per pair. There are $\tau (w)$ choices of the ordered splitting $w = st$. Consequently
+
+\[
+\nu (b,M,\varepsilon ) = \tau (M^2) - \sum_{P(w,m,\varepsilon)=M} \tau (w),
+\]
+
+where the sum is over $w \ge 1$ and $m \ge 0$ with $P(w,m,\varepsilon ) = M$. In particular, the first subtraction for the minus modulus $bM - 1$ is $\tau (M/b)$ if $b$ divides $M$, and zero otherwise.
+
+\textbf{A secondary term for $b=4$.} Let $E(U)$ count pairs for $4M-1$ with $M\le U$ and $m\ge1$. Put $Y=(U/1024)^{1/3}$. With $\gamma$ denoting Euler's constant, we obtain
+\[
+E(U)=Y(\log Y+2\gamma-1)+O(U^{1/5}\log(2U)).
+\]
+At $m=1$ the scale $4w(16w+1)(16w+2)$ lies between $1024w^3$ and $1024(w+1)^3$. The last eligible integer $J$ is therefore $Y+O(1)$. For $r=\lfloor\sqrt J\rfloor$, counting lattice points under the hyperbola gives
+\[
+\sum_{w\le J}\tau(w)=2\sum_{d\le r}\lfloor J/d\rfloor-r^2
+=J(\log J+2\gamma-1)+O(\sqrt J).
+\]
+Indeed each floor costs at most one and $\sum_{d\le r}1/d=\log r+\gamma+O(1/r)$. Replacing $J$ by $Y$ in the smooth term costs $O(\log(2Y))$ as $U\to\infty$.
+
+Since $R,W\ge(16w)^m$, we have $M\ge4\cdot256^m w^{2m+1}$. For $m\ge2$ with $4\cdot256^m\le U$, sum $\tau(w)$ up to $(U/(4\cdot256^m))^{1/5}$. The resulting bound is $O(U^{1/5}\log(2U)\sum_{m\ge2}256^{-m/5})$. Larger $m$ contribute nothing. This absorbs the $O(U^{1/6})$ error above. All moduli are included.
+
+\clearpage
+
+\section*{Type II certificates}
+
+\subsection*{5   Returning to the Erd\H{o}s--Straus equation}
+
+Call $(i,c,h)$ reduced when $ich=M$ and $\gcd(i,c)=1$, with positive integer entries. For a positive input $n$ take $h=s$ and $F=4M-1$. When $F$ divides $cn+i$, put $j = (cn+i)/F$. Then $4cijs = cn+i+j$ gives
+
+\[
+\frac{4}{n}=\frac{1}{ijs}+\frac{1}{nics}+\frac{1}{njcs}.
+\]
+
+For a prime input $n$, the first denominator is at most $n/2$ since $(i+j)/c \le 2ijs$. The other two denominators are multiples of $n$. This is the Type II setting [1, 2]. For prime $n$, reducedness is equivalent to $\gcd(i,j)=1$. Indeed, under reducedness a common divisor of $i,j$ divides $cn$, hence $n$, and is smaller than $n$. Conversely any divisor common to $i,c$ divides $j$. For composite $n$ the forward implication can fail, as $n=12$, $i=j=2$, $c=s=1$ shows.
+
+For any $M$, reduced triples $(i,c,s)$ correspond bijectively to divisors $D$ of $M^2$ via $D = i^2s$. In reverse, reduce $D/M = i/c$ and write $M = cg$, $D = ig$. Then $i$ divides $g$ because $ig$ divides $c^2g^2$. Take $s = g/i$.
+
+The congruence for $n$ is $-D/M$ modulo $F$, with division interpreted by inversion. Since $4M \equiv 1$, this is $-4D$. The complementary divisor $M^2/D = c^2s$ is the quantity $cd$ in the notation $d = cs$. Equality of $cd$ at a fixed $M$ forces equality of the reduced choices, and then equality of $j$ at fixed $n$.
+
+\textbf{\color{sea}Corollary 2.} For $b=4$, $F=4M-1$, the two reduced choices $(i,c,h)$ in a repeated class are exactly
+
+\[
+(R,4tW,s)\qquad \text{and}\qquad (4sW,R,t).
+\]
+
+Indeed $D/M=R/(4tW)$ and $E/M=4sW/R$ by direct division. Both ratios are reduced by the coprimalities in Section 3. This also proves that no reduced choices are missing.
+
+At $m = 0$ the coefficients are $4t$ and $1$. At $m \ge 1$ they are at least $72$ and $17$, respectively. Coefficients 2 and 3 never occur in a repeated class. Coefficient 4 can occur only with 1. This rules out a change to coefficient 3 that preserves the same factor and residue.
+
+\subsection*{6   The Pell description}
+
+Take $s = t = 1$. Set $x = 4W - 2R$. The identity in Section 3 gives $x^2 - 5R^2 = -1$. Moreover
+
+\[
+x + R\sqrt{5} = (2 + \sqrt{5})(9 + 4\sqrt{5})^m
+\]
+
+by the recurrence. The coefficient pairs $(R,4W)$ begin with $(1,4)$, $(17,72)$ and $(305,1292)$. More generally, at $b = 4$ and $w = st$ put $V = R + 8wW$ and $\Delta = 16w(4w+1)$. Then $V^2 - \Delta W^2 = 1$. The starting unit is $8w + 1 + \sqrt{\Delta }$. Each step multiplies $V + W\sqrt{\Delta }$ by this same unit. Conversely, let $h = 8w+1$, so $\Delta = h^2-1$. On a positive solution, multiplying by $h-\sqrt{\Delta }$ gives $V' = hV-\Delta W > 0$ and $0 \le W' = hW-V < W$, since $(h-1)W < V \le hW$. Iteration ends at $(1,0)$, recovering precisely the positive Pell orbit.
+
+\clearpage
+
+\section*{How the sign affects distinctness}
+
+\subsection*{7   Exact cutoffs in three regions}
+
+For $F=bM\pm1>1$ attach to each reduced triple $(i,c,h)$ the class $ic^{-1}$ modulo $F$. As in Section 5, $D=i^2h$ gives $D/M=i/c$, so repeated classes correspond exactly to pairs in Theorem 1. For real $X\ge0$ take the union of the regions
+\[
+\mathrm{A}:\ i,c\ge2,\ ic\le X,\qquad \mathrm{B}:\ ih\le X,\qquad \mathrm{C}:\ ch\le X.
+\]
+For $b=4$ and prime $F=4M-1$, these are the regions of [3, Section 2]. Their class has the opposite sign to the input progression. Write $X_*=\sqrt F/b$.
+
+\textbf{\color{sea}Theorem 3.} The first $X$ at which both triples of a pair belong to the union is
+\[
+\begin{array}{c|c|c}
+F & \text{triples for }D,E & \text{first cutoff}\\ \hline
+bM-1 & (R,btW,s),\ (bsW,R,t) & R\max(s,t)\\
+bM+1 & (bsW,T,t),\ (T,btW,s) & bstW
+\end{array}
+\]
+At $X_*$ the minus row occurs in the union exactly for $m>0$ and $s=t$, which excludes prime powers. In the plus row every pair occurs there.
+
+\textbf{Proof.} Divide $D,E$ by $M$ and reduce using Section 3 to get the table. In the minus row the first triple enters B at $Rs$, earlier than C since $btW>R$. A is unavailable at $m=0$, and later $btW>s$ since $W\ge R>b^2st$. The second enters C at $Rt$ by symmetry. In the plus row both enter at $bstW$ via B and C respectively, since $T>b^2stW$ exceeds $bsW,btW,s,t$. Also
+\[
+X_*^2-(bstW)^2=stW(T-b^2stW)+1/b^2=stWR+1/b^2>0.
+\]
+For the minus row, $X_*^2=stRW-1/b^2$. Thus $R\max(s,t)\le X_*$ implies $\max(s,t)/\min(s,t)<W/R$. This fails at $m=0$. Later $W=R+W_{\rm old}$ and $R>b^2stW_{\rm old}$, so $W/R<1+1/(b^2st)$. Unequal integers have ratio at least $1+1/\min(s,t)$. Hence $s=t$. Conversely $m>0$ and $s=t$ give $X_*^2-(Rs)^2=s^2R(W-R)-1/b^2>0$.
+
+Then $F=(bsW-R)(bsW+R)$. The gcd divides 2 since $\gcd(bsW,R)=1$, and the smaller factor is at least $(b-1)R>2$. Two powers of the same prime would have gcd equal to the smaller one. Thus the union is injective for prime powers $bM-1$ at every $X\le X_*$.
+
+\textbf{Examples.} For $F=4895=55\cdot89$ the minus cutoff is 17. For $b=4$, $M=1620$ the plus modulus $6481$ is prime by trial division through 80. The triples $(4,81,5),(81,20,1)$ enter at 20 and $81^2-4\cdot20=6481$.
+
+\subsection*{8   The centre in the original sieve}
+
+For $F=4M-1$ the centre in [3, Section 4] requires $i^2,c^2,h^2<M$. At $m=0$ an index is 1, so this fails. Later $R^2,s^2<M$ since $W\ge R>16st$. The first triple is central exactly if $s>4tW/R$, or $s\ge4t+1$ since $4t(W/R-1)<1/(4s)$. Then $stRW-(Rt)^2=Rt(sW-Rt)\ge1$, so the partner is in C at $X_*$. Swap $s,t$ for the reverse case. Section 4 bounds these pairs for $M\le U$ by $O(U^{1/3}\log(2U))$.
+
+\clearpage
+
+\section*{Verification and prior work}
+
+\subsection*{9   Reproducible checks}
+
+The proofs are unconditional and use no code. Run the following in the review package with Node.js 20 or later and Python 3.9 or later.
+
+\texttt{node two-sign-check.js 12000 12}
+
+\texttt{node fixed-factor-check.js 2000000}
+
+\texttt{node corner-check.js 10000000}
+
+\texttt{python sign-check.py}
+
+The first comparison covers $2 \le b \le 12$, both signs, and $1 \le M \le 12000$. In 264,000 cases it found 203,680 pairs for $bM - 1$ and 334 for $bM + 1$. Every pair and every descent length agreed with Theorem 1.
+
+For $4M - 1$ through $M = 2,000,000$, the second test grouped 161,230,030 divisors by residue. Of 6,638,485 pairs, 6,638,449 arose at iteration zero, 35 at iteration one, and one at iteration two. No class had a third member.
+
+For the 332,398 primes $F \equiv 3$ modulo 4 through ten million, the third test examined 37,093,810 reduced triples. No two in the three regions shared a class. The four centre overlaps came from $F = 531359$ and $1442783$, with two orientations each, as reported in [3].
+
+The fourth test enumerates reduced triples directly for $2\le b\le32$, both signs and $1\le M\le12000$. In 744,000 cases it found 278,739 minus pairs and 348 plus pairs. At $X_*$ exactly seven minus pairs and every plus pair were in the union. All first cutoffs agreed with Theorem 3.
+
+\subsection*{10   Scope and sources}
+
+For background see [1, 2]. The pair in [4, Section 6] has $s=t=2,m=1$. For a direct comparison with [3], set $m=t=1$ and $b=4$. Then $R=16s+1$ and $4W=8(8s+1)$. In the notation of [3] the two triples are $(R,4W,s)$ and $(4sW,R,1)$. These are exactly their displayed family with $\alpha=s$. Substitution of $s=1$ gives $17$ and $72$ algebraically, although $F=4895$ is composite. Their prime example $s=5$ gives $F=531359$.
+
+For prime $F=4M-1$, [3, Section 3] already proves injectivity within each region and separates A from B and C. It bounds the possible B--C overlaps by proving $\sum_F \nu_{\rm BC}(F)/F<\infty$ for their endpoint counts. Theorem 3 gives $\nu_{\rm BC}(F)=0$ for each such prime. This is a local refinement. We claim neither priority nor a stronger global exceptional-set exponent.
+
+\noindent [1] L. A. Rosati (1954). Sull'equazione diofantea $4/n = 1/x_1 + 1/x_2 + 1/x_3$. Bollettino UMI, series 3, 9, 59--63. \href{https://www.bdim.eu/item?fmt=pdf\&id=BUMI_1954_3_9_1_59_0}{Source.}
+
+\noindent [2] C. Elsholtz and T. Tao (2013). Counting the number of solutions to the Erd\H{o}s--Straus equation on unit fractions. Proposition 1.9 and Section 2. arXiv 1107.1010. \href{https://arxiv.org/pdf/1107.1010\#page=8}{Source.}
+
+\noindent [3] D. Bhattacharjee and U. Bhattacharya (2026). An explicit exponent for the exceptional set of the Erd\H{o}s--Straus equation. Sections 2--4, especially the remark ``A family of coincidences''. Source revision 1cf6a997. \href{https://github.com/anaxia-research/ErdosProblem1/blob/1cf6a9976e44fde1ed386fb9ceb3968e21371f8d/exceptional/paper/main.tex\#L390-L403}{Source.}
+
+\noindent [4] D. Trybushnyi (2026). The exponent 3/4 for the exceptional sets of the equations $K/n = 1/x + 1/y + 1/z$. Section 6 and Appendix A. arXiv 2611.14167. \href{https://arxiv.org/pdf/2611.14167\#page=17}{Source.}
+\end{document}
