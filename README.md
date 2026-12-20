@@ -1,5 +1,7 @@
 # Congruent divisors of a square
 
+**Syed Ali Hyder**
+
 [Six-page manuscript](congruent-divisors.pdf) · [LaTeX source](congruent-divisors.tex) · [Verification runner](verify.py) · [Checksums](SHA256SUMS)
 
 **Revision 2 · AI-assisted mathematical draft for review**
@@ -48,4 +50,6 @@ mkdir rebuilt
 tectonic --untrusted --keep-logs --outdir rebuilt congruent-divisors.tex
 ~~~
 
-Build timestamps can vary. Compare text and page renderings. The frozen PDF's SHA-256 is `5ca55aa26b62c2e081bb3485da1b29465de2ec992c385f56c1e6297b77a4bda9`. The manifest covers the seven frozen files, this guide and the Git line-ending rules.
+Build timestamps can vary. Compare text and page renderings. The v1.0 PDF has SHA-256 `809afda684d70225760f5243d864a29c334ad4e9a1cd30e8e23295f237726414`. The manifest covers every other file in this release.
+
+The [anonymous review copy](https://github.com/zulfctf/congruent-divisors/tree/fa819e665308dd7ca4eab098b348f01c9462c888) is preserved. This release adds the author byline and PDF metadata and moves the AI disclosure to page 6. The mathematical text and verification programs are unchanged.
